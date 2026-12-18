@@ -1,75 +1,25 @@
-# Nuxt Minimal Starter
+# 🧾 Fatur — Facturação e Gestão Comercial (SaaS Angola)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Aplicação SaaS multi-tenant de facturação e gestão para pequenas e médias empresas em Angola, preparada para as regras da **AGT**: facturas assinadas digitalmente (RSA), exportação **SAF-T (AO)** e mapa de IVA.
 
-## Setup
+## Funcionalidades
+- **Facturação:** facturas com numeração sequencial atómica e assinatura RSA
+- **POS:** venda rápida com talão térmico
+- **Clientes e fornecedores:** extractos de conta e antiguidade de saldos
+- **Stock:** produtos, inventário e ajustes
+- **Tesouraria e despesas:** fluxo de caixa e fecho mensal
+- **RH:** funcionários e processamento salarial
+- **Relatórios:** IVA, SAF-T, top performers, previsão de cash-flow
+- **Equipa:** multi-utilizador com perfis e Row Level Security
 
-Make sure to install dependencies:
+## Tecnologias
+Nuxt 3 · Vue 3 · Pinia · Tailwind CSS · ApexCharts · Supabase (PostgreSQL, Auth, Storage, RLS)
 
+## Como correr
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+copy .env.example .env      # preencher SUPABASE_URL e SUPABASE_KEY
+node scripts/generate-keys.cjs   # gera o par de chaves RSA para assinar facturas
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+O esquema da base de dados está em `supabase_schema.sql` e `app/data/`.
